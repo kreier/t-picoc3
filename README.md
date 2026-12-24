@@ -1,4 +1,7 @@
 # LilyGO T-PicoC3
+
+![GitHub License](https://img.shields.io/github/license/kreier/t-picoc3)
+
 Toolset of programs and a UI for the T-PicoC3 running Circuitpython.
 
 ## Usecase and Menu
