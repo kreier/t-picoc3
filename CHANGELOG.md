@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-27
+
+### Added
+- `circuitpython/apps/display_test.py`: ST7789V 1.14" LCD example using `adafruit_st7789` on `GP0`–`GP5` (and `GP22` TFT power), compatible with both `fourwire.FourWire` and `displayio.FourWire`.
+- `pinmap/README.md`: Markdown pinout table converted from `pinmap/pinmaps.xlsx` for direct viewing on GitHub.
+- `.github/workflows/ci.yml`: GitHub Actions CI workflow running `python -m py_compile` on all CircuitPython scripts.
+- Release badge in `README.md` and documentation for `display_test.py`, `adafruit_st7789`, and `pinmap/README.md`.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added
