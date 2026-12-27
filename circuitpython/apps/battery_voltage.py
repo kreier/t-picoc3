@@ -1,30 +1,21 @@
-import math, time
-last = 10000
-found = 4     # we start from 11, know already 2, 3, 5, 7
-print(f"Prime numbers to {last}")
-start = time.monotonic()
-for number in range(11, last, 2):
-    prime = True
-    for divider in range(3, int(math.sqrt(number))+1, 2):
-        if number % divider == 0:
-            prime = False
-            break
-    if prime:
-        found += 1
-end = time.monotonic()
-print(f"This took: {(end - start)} seconds.")
-print(f"I found {found} prime numbers.")
+"""Read battery voltage on the LilyGO T-PicoC3 via the 1M:1M voltage divider on GP26."""
+import time
+import analogio
+import board
 
-import board, analogio
+# Use board.VOLTAGE_MONITOR if defined by the firmware; otherwise fall back to GP26.
+bat_pin = getattr(board, "VOLTAGE_MONITOR", board.GP26)
+bat = analogio.AnalogIn(bat_pin)
 
-bat = analogio.AnalogIn(board.VOLTAGE_MONITOR)
 
-def batteryvoltage():
+def batteryvoltage(samples=100):
     battery = 0
-    for i in range(100):
+    for _ in range(samples):
         battery += bat.value
-    return (battery/100 * 3.3) / 32768 # only half of max because of voltage divider
+    # 16-bit ADC range (0..65535), 3.3 V reference, multiplied by 2 for the 1M:1M divider.
+    return (battery / samples) * 3.3 * 2 / 65535
+
 
 while True:
-    print(batteryvoltage())
+    print(f"{batteryvoltage():.3f} V")
     time.sleep(1)

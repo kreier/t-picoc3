@@ -1,3 +1,6 @@
+# Local CircuitPython secrets/settings
+circuitpython/settings.toml
+
 # Synology Diskstation
 .DS_Store
 

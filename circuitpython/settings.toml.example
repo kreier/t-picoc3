@@ -1,0 +1,10 @@
+# Copy this file to settings.toml on your CIRCUITPY drive and fill in your credentials.
+
+# To auto-connect to Wi-Fi
+CIRCUITPY_WIFI_SSID="your-wifi-ssid"
+CIRCUITPY_WIFI_PASSWORD="your-wifi-password"
+
+# To enable modifying files from the web. Change this too!
+# Leave the User field blank in the browser.
+CIRCUITPY_WEB_API_PASSWORD="change-me"
+CIRCUITPY_WEB_API_PORT=80
