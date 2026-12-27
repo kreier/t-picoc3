@@ -1,5 +1,6 @@
 # LilyGO T-PicoC3
 
+![GitHub Release](https://img.shields.io/github/v/release/kreier/t-picoc3)
 ![GitHub License](https://img.shields.io/github/license/kreier/t-picoc3)
 
 Toolset of CircuitPython scripts, pinmaps, and documentation for the LilyGO T-PicoC3 (RP2040 + ESP32-C3 + 1.14" ST7789V LCD).
